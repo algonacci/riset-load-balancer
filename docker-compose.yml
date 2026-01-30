@@ -1,0 +1,17 @@
+services:
+  app:
+    image: ${IMAGE_NAME:-riset-load-balancer-apps:latest}
+    container_name: ${CONTAINER_NAME:-riset-load-balancer-app}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    hostname: ${SERVER_HOSTNAME:-riset-backend.local}
+    ports:
+      - "8900:8900"
+      - "8901:8901"
+    environment:
+      - PORT=8901
+    labels:
+      - "com.riset-load-balancer.service=backend"
+      - "com.riset-load-balancer.port.primary=8900"
+      - "com.riset-load-balancer.port.secondary=8901"
